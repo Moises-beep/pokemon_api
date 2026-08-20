@@ -12,7 +12,7 @@ class StorePokemonRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,12 @@ class StorePokemonRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'pokemon_id' => 'required|integer|unique:pokemon,pokemon_id',
+            'name' => 'required|string',
+            'image' => 'required|string',
+            'type' => 'required|string',
+            'height' => 'required|integer',
+            'weight' => 'required|integer',
         ];
     }
 }
