@@ -23,7 +23,7 @@ class StorePokemonRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'pokemon_id' => 'required|integer|unique:pokemon,pokemon_id',
+            'pokemon_id' => 'required|integer|unique:pokemons,pokemon_id',
             'name' => 'required|string',
             'image' => 'required|string',
             'type' => 'required|string',
